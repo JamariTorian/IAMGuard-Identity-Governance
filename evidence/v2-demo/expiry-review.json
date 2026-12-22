@@ -1,0 +1,61 @@
+{
+  "plan_hash": "7e470f6a304a6e8e4363c0cb68528541dec8c19677a3e9fbb5d4bad844c70052",
+  "report": {
+    "as_of": "2026-12-29",
+    "identities": 4,
+    "observed_assignments": 6,
+    "desired_assignments": 5,
+    "severity_counts": {
+      "critical": 1,
+      "high": 1,
+      "medium": 0
+    },
+    "findings": [
+      {
+        "code": "INVALID_APPROVAL",
+        "identity": "jamie",
+        "permission": "repo.admin",
+        "severity": "high",
+        "detail": "LAB-201: Approval is expired or not yet effective."
+      },
+      {
+        "code": "UNAPPROVED_PRIVILEGE",
+        "identity": "jamie",
+        "permission": "repo.admin",
+        "severity": "critical",
+        "detail": "No effective eligible approval for elevated access."
+      }
+    ],
+    "plan": {
+      "add": [],
+      "remove": [
+        {
+          "identity": "jamie",
+          "permission": "repo.admin"
+        }
+      ]
+    },
+    "desired": [
+      {
+        "identity": "avery",
+        "permission": "identity.review"
+      },
+      {
+        "identity": "jamie",
+        "permission": "repo.read"
+      },
+      {
+        "identity": "jamie",
+        "permission": "repo.write"
+      },
+      {
+        "identity": "taylor",
+        "permission": "repo.read"
+      },
+      {
+        "identity": "taylor",
+        "permission": "tickets.read"
+      }
+    ]
+  }
+}

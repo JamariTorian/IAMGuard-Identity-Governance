@@ -1,0 +1,7 @@
+[
+  {"kind":"JOIN","actor":"lab-hr","day":"2026-12-22","identity":"jamie","role":"engineer","mfa":true},
+  {"kind":"MOVE","actor":"lab-hr","day":"2026-12-22","identity":"taylor","role":"support"},
+  {"kind":"LEAVE","actor":"lab-hr","day":"2026-12-22","identity":"casey"},
+  {"kind":"REQUEST","actor":"jamie","day":"2026-12-22","identity":"jamie","permission":"repo.admin","ticket":"LAB-201","days":7,"justification":"Simulated repository maintenance window"},
+  {"kind":"DECIDE","actor":"avery","day":"2026-12-22","ticket":"LAB-201","approved":true,"rationale":"Verified role, MFA and approved maintenance request"}
+]

@@ -1,0 +1,45 @@
+{
+  "permissions": [
+    "repo.read",
+    "repo.write",
+    "repo.admin",
+    "tickets.read",
+    "billing.request",
+    "billing.approve",
+    "identity.review"
+  ],
+  "roles": {
+    "engineer": [
+      "repo.read",
+      "repo.write"
+    ],
+    "support": [
+      "repo.read",
+      "tickets.read"
+    ],
+    "finance": [
+      "billing.request"
+    ],
+    "finance_manager": [
+      "repo.read"
+    ],
+    "iam_approver": [
+      "identity.review"
+    ]
+  },
+  "privileged": {
+    "repo.admin": [
+      "engineer"
+    ],
+    "billing.approve": [
+      "finance_manager"
+    ]
+  },
+  "conflicts": [
+    [
+      "billing.request",
+      "billing.approve"
+    ]
+  ],
+  "max_elevation_days": 30
+}

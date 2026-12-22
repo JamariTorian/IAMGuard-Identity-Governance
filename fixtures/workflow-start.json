@@ -1,0 +1,15 @@
+{
+  "identities": [
+    {"id": "avery", "role": "iam_approver", "status": "active", "mfa": true},
+    {"id": "casey", "role": "engineer", "status": "active", "mfa": true},
+    {"id": "taylor", "role": "engineer", "status": "active", "mfa": true}
+  ],
+  "assignments": [
+    {"identity": "avery", "permission": "identity.review"},
+    {"identity": "casey", "permission": "repo.read"},
+    {"identity": "casey", "permission": "repo.write"},
+    {"identity": "taylor", "permission": "repo.read"},
+    {"identity": "taylor", "permission": "repo.write"}
+  ],
+  "approvals": []
+}

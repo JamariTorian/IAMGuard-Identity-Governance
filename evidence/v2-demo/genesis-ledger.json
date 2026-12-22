@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "genesis": {
+    "policy": {
+      "permissions": [
+        "repo.read",
+        "repo.write",
+        "repo.admin",
+        "tickets.read",
+        "billing.request",
+        "billing.approve",
+        "identity.review"
+      ],
+      "roles": {
+        "engineer": [
+          "repo.read",
+          "repo.write"
+        ],
+        "support": [
+          "repo.read",
+          "tickets.read"
+        ],
+        "finance": [
+          "billing.request"
+        ],
+        "finance_manager": [
+          "repo.read"
+        ],
+        "iam_approver": [
+          "identity.review"
+        ]
+      },
+      "privileged": {
+        "repo.admin": [
+          "engineer"
+        ],
+        "billing.approve": [
+          "finance_manager"
+        ]
+      },
+      "conflicts": [
+        [
+          "billing.request",
+          "billing.approve"
+        ]
+      ],
+      "max_elevation_days": 30
+    },
+    "snapshot": {
+      "identities": [
+        {
+          "id": "avery",
+          "role": "iam_approver",
+          "status": "active",
+          "mfa": true
+        },
+        {
+          "id": "casey",
+          "role": "engineer",
+          "status": "active",
+          "mfa": true
+        },
+        {
+          "id": "taylor",
+          "role": "engineer",
+          "status": "active",
+          "mfa": true
+        }
+      ],
+      "assignments": [
+        {
+          "identity": "avery",
+          "permission": "identity.review"
+        },
+        {
+          "identity": "casey",
+          "permission": "repo.read"
+        },
+        {
+          "identity": "casey",
+          "permission": "repo.write"
+        },
+        {
+          "identity": "taylor",
+          "permission": "repo.read"
+        },
+        {
+          "identity": "taylor",
+          "permission": "repo.write"
+        }
+      ],
+      "approvals": []
+    },
+    "as_of": "2026-12-22"
+  },
+  "genesis_hash": "0811447fa086ca48edd4ac23b1ea5b15f3649246502234d02b7cd843f8da76ad",
+  "events": [],
+  "snapshot": {
+    "identities": [
+      {
+        "id": "avery",
+        "role": "iam_approver",
+        "status": "active",
+        "mfa": true
+      },
+      {
+        "id": "casey",
+        "role": "engineer",
+        "status": "active",
+        "mfa": true
+      },
+      {
+        "id": "taylor",
+        "role": "engineer",
+        "status": "active",
+        "mfa": true
+      }
+    ],
+    "assignments": [
+      {
+        "identity": "avery",
+        "permission": "identity.review"
+      },
+      {
+        "identity": "casey",
+        "permission": "repo.read"
+      },
+      {
+        "identity": "casey",
+        "permission": "repo.write"
+      },
+      {
+        "identity": "taylor",
+        "permission": "repo.read"
+      },
+      {
+        "identity": "taylor",
+        "permission": "repo.write"
+      }
+    ],
+    "approvals": []
+  },
+  "requests": {},
+  "as_of": "2026-12-22"
+}

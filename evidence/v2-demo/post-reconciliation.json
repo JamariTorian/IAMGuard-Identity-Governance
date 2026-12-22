@@ -1,0 +1,45 @@
+{
+  "plan_hash": "6f019b3bf4dcc527ae0ef80ff34341a4d4011e3591a7f612eb7ca88f1bb234ee",
+  "report": {
+    "as_of": "2026-12-22",
+    "identities": 4,
+    "observed_assignments": 6,
+    "desired_assignments": 6,
+    "severity_counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0
+    },
+    "findings": [],
+    "plan": {
+      "add": [],
+      "remove": []
+    },
+    "desired": [
+      {
+        "identity": "avery",
+        "permission": "identity.review"
+      },
+      {
+        "identity": "jamie",
+        "permission": "repo.admin"
+      },
+      {
+        "identity": "jamie",
+        "permission": "repo.read"
+      },
+      {
+        "identity": "jamie",
+        "permission": "repo.write"
+      },
+      {
+        "identity": "taylor",
+        "permission": "repo.read"
+      },
+      {
+        "identity": "taylor",
+        "permission": "tickets.read"
+      }
+    ]
+  }
+}

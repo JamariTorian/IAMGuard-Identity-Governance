@@ -1,0 +1,173 @@
+{
+  "as_of": "2026-12-22",
+  "identities": 8,
+  "observed_assignments": 15,
+  "desired_assignments": 10,
+  "severity_counts": {
+    "critical": 4,
+    "high": 7,
+    "medium": 1
+  },
+  "findings": [
+    {
+      "code": "MFA_MISSING",
+      "identity": "morgan",
+      "permission": null,
+      "severity": "high",
+      "detail": "Verify MFA enrollment before enabling access."
+    },
+    {
+      "code": "INVALID_APPROVAL",
+      "identity": "sam",
+      "permission": "repo.admin",
+      "severity": "high",
+      "detail": "LAB-102: Self-approval is prohibited."
+    },
+    {
+      "code": "INVALID_APPROVAL",
+      "identity": "riley",
+      "permission": "billing.approve",
+      "severity": "high",
+      "detail": "LAB-103: Permission or subject role is not eligible for temporary elevation."
+    },
+    {
+      "code": "INVALID_APPROVAL",
+      "identity": "devon",
+      "permission": "billing.approve",
+      "severity": "high",
+      "detail": "LAB-104: Approval is expired or not yet effective."
+    },
+    {
+      "code": "TERMINATED_ACCESS",
+      "identity": "casey",
+      "permission": "repo.write",
+      "severity": "critical",
+      "detail": "Revoke former employee access."
+    },
+    {
+      "code": "MFA_ACCESS",
+      "identity": "morgan",
+      "permission": "tickets.read",
+      "severity": "high",
+      "detail": "Access exists without required MFA."
+    },
+    {
+      "code": "UNAPPROVED_PRIVILEGE",
+      "identity": "riley",
+      "permission": "billing.approve",
+      "severity": "critical",
+      "detail": "No effective eligible approval for elevated access."
+    },
+    {
+      "code": "UNAPPROVED_PRIVILEGE",
+      "identity": "sam",
+      "permission": "repo.admin",
+      "severity": "critical",
+      "detail": "No effective eligible approval for elevated access."
+    },
+    {
+      "code": "EXCESS_ACCESS",
+      "identity": "taylor",
+      "permission": "repo.write",
+      "severity": "high",
+      "detail": "Permission is outside the current role baseline."
+    },
+    {
+      "code": "ORPHAN_ACCESS",
+      "identity": "unknown-user",
+      "permission": "repo.admin",
+      "severity": "critical",
+      "detail": "No corresponding identity in HR snapshot."
+    },
+    {
+      "code": "MISSING_ACCESS",
+      "identity": "taylor",
+      "permission": "tickets.read",
+      "severity": "medium",
+      "detail": "Grant only after verifying the role and request."
+    },
+    {
+      "code": "SOD_CONFLICT",
+      "identity": "riley",
+      "permission": null,
+      "severity": "high",
+      "detail": "Conflicting permissions: billing.approve, billing.request"
+    }
+  ],
+  "plan": {
+    "add": [
+      {
+        "identity": "taylor",
+        "permission": "tickets.read"
+      }
+    ],
+    "remove": [
+      {
+        "identity": "casey",
+        "permission": "repo.write"
+      },
+      {
+        "identity": "morgan",
+        "permission": "tickets.read"
+      },
+      {
+        "identity": "riley",
+        "permission": "billing.approve"
+      },
+      {
+        "identity": "sam",
+        "permission": "repo.admin"
+      },
+      {
+        "identity": "taylor",
+        "permission": "repo.write"
+      },
+      {
+        "identity": "unknown-user",
+        "permission": "repo.admin"
+      }
+    ]
+  },
+  "desired": [
+    {
+      "identity": "avery",
+      "permission": "identity.review"
+    },
+    {
+      "identity": "devon",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "jordan",
+      "permission": "repo.admin"
+    },
+    {
+      "identity": "jordan",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "jordan",
+      "permission": "repo.write"
+    },
+    {
+      "identity": "riley",
+      "permission": "billing.request"
+    },
+    {
+      "identity": "sam",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "sam",
+      "permission": "repo.write"
+    },
+    {
+      "identity": "taylor",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "taylor",
+      "permission": "tickets.read"
+    }
+  ]
+}

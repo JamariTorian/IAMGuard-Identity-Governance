@@ -1,0 +1,33 @@
+{
+  "expected_count": 4,
+  "observed_count": 4,
+  "findings": [
+    {
+      "login": "lab-contractor",
+      "finding": "UNAPPROVED_COLLABORATOR",
+      "expected_role": null,
+      "observed_role": "write",
+      "recommendation": "Verify authorization and grant source with repository owner before changing access."
+    },
+    {
+      "login": "lab-developer",
+      "finding": "POTENTIALLY_EXCESS_ROLE",
+      "expected_role": "write",
+      "observed_role": "maintain",
+      "recommendation": "Verify authorization and grant source with repository owner before changing access."
+    },
+    {
+      "login": "lab-new-joiner",
+      "finding": "MISSING_COLLABORATOR",
+      "expected_role": "read",
+      "observed_role": null,
+      "recommendation": "Verify authorization and grant source with repository owner before changing access."
+    }
+  ],
+  "limitations": [
+    "No access changes made.",
+    "MFA, employment status, and exact organization/team grant source are not inferred.",
+    "Standard-role ordering is a review heuristic, not an exhaustive fine-grained privilege analysis."
+  ],
+  "source": "synthetic collaborator fixture"
+}

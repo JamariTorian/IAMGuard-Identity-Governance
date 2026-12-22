@@ -1,0 +1,87 @@
+{
+  "as_of": "2026-12-22",
+  "identities": 8,
+  "observed_assignments": 10,
+  "desired_assignments": 10,
+  "severity_counts": {
+    "critical": 0,
+    "high": 4,
+    "medium": 0
+  },
+  "findings": [
+    {
+      "code": "MFA_MISSING",
+      "identity": "morgan",
+      "permission": null,
+      "severity": "high",
+      "detail": "Verify MFA enrollment before enabling access."
+    },
+    {
+      "code": "INVALID_APPROVAL",
+      "identity": "sam",
+      "permission": "repo.admin",
+      "severity": "high",
+      "detail": "LAB-102: Self-approval is prohibited."
+    },
+    {
+      "code": "INVALID_APPROVAL",
+      "identity": "riley",
+      "permission": "billing.approve",
+      "severity": "high",
+      "detail": "LAB-103: Permission or subject role is not eligible for temporary elevation."
+    },
+    {
+      "code": "INVALID_APPROVAL",
+      "identity": "devon",
+      "permission": "billing.approve",
+      "severity": "high",
+      "detail": "LAB-104: Approval is expired or not yet effective."
+    }
+  ],
+  "plan": {
+    "add": [],
+    "remove": []
+  },
+  "desired": [
+    {
+      "identity": "avery",
+      "permission": "identity.review"
+    },
+    {
+      "identity": "devon",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "jordan",
+      "permission": "repo.admin"
+    },
+    {
+      "identity": "jordan",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "jordan",
+      "permission": "repo.write"
+    },
+    {
+      "identity": "riley",
+      "permission": "billing.request"
+    },
+    {
+      "identity": "sam",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "sam",
+      "permission": "repo.write"
+    },
+    {
+      "identity": "taylor",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "taylor",
+      "permission": "tickets.read"
+    }
+  ]
+}

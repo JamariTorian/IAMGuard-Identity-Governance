@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+audit.json
+reconciled.json
+private/
+.demo/
+*.sqlite
+*.sqlite3
+.env

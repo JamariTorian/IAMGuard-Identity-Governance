@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "genesis": {
+    "policy": {
+      "permissions": [
+        "repo.read",
+        "repo.write",
+        "repo.admin",
+        "tickets.read",
+        "billing.request",
+        "billing.approve",
+        "identity.review"
+      ],
+      "roles": {
+        "engineer": [
+          "repo.read",
+          "repo.write"
+        ],
+        "support": [
+          "repo.read",
+          "tickets.read"
+        ],
+        "finance": [
+          "billing.request"
+        ],
+        "finance_manager": [
+          "repo.read"
+        ],
+        "iam_approver": [
+          "identity.review"
+        ]
+      },
+      "privileged": {
+        "repo.admin": [
+          "engineer"
+        ],
+        "billing.approve": [
+          "finance_manager"
+        ]
+      },
+      "conflicts": [
+        [
+          "billing.request",
+          "billing.approve"
+        ]
+      ],
+      "max_elevation_days": 30
+    },
+    "snapshot": {
+      "identities": [
+        {
+          "id": "avery",
+          "role": "iam_approver",
+          "status": "active",
+          "mfa": true
+        },
+        {
+          "id": "casey",
+          "role": "engineer",
+          "status": "active",
+          "mfa": true
+        },
+        {
+          "id": "taylor",
+          "role": "engineer",
+          "status": "active",
+          "mfa": true
+        }
+      ],
+      "assignments": [
+        {
+          "identity": "avery",
+          "permission": "identity.review"
+        },
+        {
+          "identity": "casey",
+          "permission": "repo.read"
+        },
+        {
+          "identity": "casey",
+          "permission": "repo.write"
+        },
+        {
+          "identity": "taylor",
+          "permission": "repo.read"
+        },
+        {
+          "identity": "taylor",
+          "permission": "repo.write"
+        }
+      ],
+      "approvals": []
+    },
+    "as_of": "2026-12-22"
+  },
+  "genesis_hash": "0811447fa086ca48edd4ac23b1ea5b15f3649246502234d02b7cd843f8da76ad",
+  "events": [
+    {
+      "index": 1,
+      "previous_hash": "0811447fa086ca48edd4ac23b1ea5b15f3649246502234d02b7cd843f8da76ad",
+      "event": {
+        "kind": "JOIN",
+        "actor": "lab-hr",
+        "day": "2026-12-22",
+        "identity": "jamie",
+        "role": "engineer",
+        "mfa": true
+      },
+      "state_hash": "953cd3ae7d2607636da2f69d7111b2f6a59339ca12c0cf030d457e445cfef433",
+      "hash": "0f6dc0e4f83223c32f6a3b2b1e15c83bed6a53c950d798b8f32d6fbc5f027a31"
+    },
+    {
+      "index": 2,
+      "previous_hash": "0f6dc0e4f83223c32f6a3b2b1e15c83bed6a53c950d798b8f32d6fbc5f027a31",
+      "event": {
+        "kind": "MOVE",
+        "actor": "lab-hr",
+        "day": "2026-12-22",
+        "identity": "taylor",
+        "role": "support"
+      },
+      "state_hash": "a4aec0d9c4f282cd517217a31d9f90c9be69543bf93e9a27f24ef7c269f804e1",
+      "hash": "93708dc1711764a876406c6f333d820706c1d3ce77b9b0b66c3afef2d8a3884e"
+    },
+    {
+      "index": 3,
+      "previous_hash": "93708dc1711764a876406c6f333d820706c1d3ce77b9b0b66c3afef2d8a3884e",
+      "event": {
+        "kind": "LEAVE",
+        "actor": "lab-hr",
+        "day": "2026-12-22",
+        "identity": "casey"
+      },
+      "state_hash": "8d6a8ce7fadf4a8939ebe59056bb497b97b9070ce97985f551894d62fa5893f4",
+      "hash": "596895a4508353d4d86e282f760d7c6f57c073e32ffdcc376074807951c79090"
+    },
+    {
+      "index": 4,
+      "previous_hash": "596895a4508353d4d86e282f760d7c6f57c073e32ffdcc376074807951c79090",
+      "event": {
+        "kind": "REQUEST",
+        "actor": "jamie",
+        "day": "2026-12-22",
+        "identity": "jamie",
+        "permission": "repo.admin",
+        "ticket": "LAB-201",
+        "days": 7,
+        "justification": "Simulated repository maintenance window"
+      },
+      "state_hash": "9b645487a168c76388aa3af65a620c4ca40f23666d0ff9bba7175c5544c18646",
+      "hash": "bacab8b102a9871b742a4280ea2b227c137334919d637a0aef21ec13513fae67"
+    },
+    {
+      "index": 5,
+      "previous_hash": "bacab8b102a9871b742a4280ea2b227c137334919d637a0aef21ec13513fae67",
+      "event": {
+        "kind": "DECIDE",
+        "actor": "avery",
+        "day": "2026-12-22",
+        "ticket": "LAB-201",
+        "approved": true,
+        "rationale": "Verified role, MFA and approved maintenance request"
+      },
+      "state_hash": "5d1de211de807cf0f0ad1aaf651eebfb543312afbaa9d7afb5f053db07049602",
+      "hash": "00a5823f821943c1a4105e99f20432526c01399a99eeea96d43e5f0a4ce906d6"
+    }
+  ],
+  "snapshot": {
+    "identities": [
+      {
+        "id": "avery",
+        "role": "iam_approver",
+        "status": "active",
+        "mfa": true
+      },
+      {
+        "id": "casey",
+        "role": "engineer",
+        "status": "terminated",
+        "mfa": true
+      },
+      {
+        "id": "taylor",
+        "role": "support",
+        "status": "active",
+        "mfa": true
+      },
+      {
+        "id": "jamie",
+        "role": "engineer",
+        "status": "active",
+        "mfa": true
+      }
+    ],
+    "assignments": [
+      {
+        "identity": "avery",
+        "permission": "identity.review"
+      },
+      {
+        "identity": "casey",
+        "permission": "repo.read"
+      },
+      {
+        "identity": "casey",
+        "permission": "repo.write"
+      },
+      {
+        "identity": "taylor",
+        "permission": "repo.read"
+      },
+      {
+        "identity": "taylor",
+        "permission": "repo.write"
+      }
+    ],
+    "approvals": [
+      {
+        "ticket": "LAB-201",
+        "identity": "jamie",
+        "permission": "repo.admin",
+        "approved_by": "avery",
+        "approved_on": "2026-12-22",
+        "expires_on": "2026-12-28"
+      }
+    ]
+  },
+  "requests": {
+    "LAB-201": {
+      "identity": "jamie",
+      "permission": "repo.admin",
+      "days": 7,
+      "justification": "Simulated repository maintenance window",
+      "requested_on": "2026-12-22",
+      "status": "approved",
+      "decided_by": "avery",
+      "decided_on": "2026-12-22",
+      "rationale": "Verified role, MFA and approved maintenance request"
+    }
+  },
+  "as_of": "2026-12-22"
+}

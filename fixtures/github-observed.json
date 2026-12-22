@@ -1,0 +1,6 @@
+[
+  {"login": "lab-admin", "role_name": "admin"},
+  {"login": "lab-developer", "role_name": "maintain"},
+  {"login": "lab-contractor", "role_name": "write"},
+  {"login": "lab-auditor", "role_name": "read"}
+]

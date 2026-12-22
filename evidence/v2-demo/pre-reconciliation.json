@@ -1,0 +1,125 @@
+{
+  "plan_hash": "c2882e8101bf8259456d7af33a54ce3bbffe121032f3f1d49935839d483e5f5f",
+  "report": {
+    "as_of": "2026-12-22",
+    "identities": 4,
+    "observed_assignments": 5,
+    "desired_assignments": 6,
+    "severity_counts": {
+      "critical": 2,
+      "high": 1,
+      "medium": 4
+    },
+    "findings": [
+      {
+        "code": "TERMINATED_ACCESS",
+        "identity": "casey",
+        "permission": "repo.read",
+        "severity": "critical",
+        "detail": "Revoke former employee access."
+      },
+      {
+        "code": "TERMINATED_ACCESS",
+        "identity": "casey",
+        "permission": "repo.write",
+        "severity": "critical",
+        "detail": "Revoke former employee access."
+      },
+      {
+        "code": "EXCESS_ACCESS",
+        "identity": "taylor",
+        "permission": "repo.write",
+        "severity": "high",
+        "detail": "Permission is outside the current role baseline."
+      },
+      {
+        "code": "MISSING_ACCESS",
+        "identity": "jamie",
+        "permission": "repo.admin",
+        "severity": "medium",
+        "detail": "Grant only after verifying the role and request."
+      },
+      {
+        "code": "MISSING_ACCESS",
+        "identity": "jamie",
+        "permission": "repo.read",
+        "severity": "medium",
+        "detail": "Grant only after verifying the role and request."
+      },
+      {
+        "code": "MISSING_ACCESS",
+        "identity": "jamie",
+        "permission": "repo.write",
+        "severity": "medium",
+        "detail": "Grant only after verifying the role and request."
+      },
+      {
+        "code": "MISSING_ACCESS",
+        "identity": "taylor",
+        "permission": "tickets.read",
+        "severity": "medium",
+        "detail": "Grant only after verifying the role and request."
+      }
+    ],
+    "plan": {
+      "add": [
+        {
+          "identity": "jamie",
+          "permission": "repo.admin"
+        },
+        {
+          "identity": "jamie",
+          "permission": "repo.read"
+        },
+        {
+          "identity": "jamie",
+          "permission": "repo.write"
+        },
+        {
+          "identity": "taylor",
+          "permission": "tickets.read"
+        }
+      ],
+      "remove": [
+        {
+          "identity": "casey",
+          "permission": "repo.read"
+        },
+        {
+          "identity": "casey",
+          "permission": "repo.write"
+        },
+        {
+          "identity": "taylor",
+          "permission": "repo.write"
+        }
+      ]
+    },
+    "desired": [
+      {
+        "identity": "avery",
+        "permission": "identity.review"
+      },
+      {
+        "identity": "jamie",
+        "permission": "repo.admin"
+      },
+      {
+        "identity": "jamie",
+        "permission": "repo.read"
+      },
+      {
+        "identity": "jamie",
+        "permission": "repo.write"
+      },
+      {
+        "identity": "taylor",
+        "permission": "repo.read"
+      },
+      {
+        "identity": "taylor",
+        "permission": "tickets.read"
+      }
+    ]
+  }
+}

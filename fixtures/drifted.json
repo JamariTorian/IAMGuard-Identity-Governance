@@ -1,0 +1,148 @@
+{
+  "identities": [
+    {
+      "id": "jordan",
+      "role": "engineer",
+      "status": "active",
+      "mfa": true
+    },
+    {
+      "id": "taylor",
+      "role": "support",
+      "status": "active",
+      "mfa": true
+    },
+    {
+      "id": "riley",
+      "role": "finance",
+      "status": "active",
+      "mfa": true
+    },
+    {
+      "id": "casey",
+      "role": "engineer",
+      "status": "terminated",
+      "mfa": true
+    },
+    {
+      "id": "morgan",
+      "role": "support",
+      "status": "active",
+      "mfa": false
+    },
+    {
+      "id": "avery",
+      "role": "iam_approver",
+      "status": "active",
+      "mfa": true
+    },
+    {
+      "id": "sam",
+      "role": "engineer",
+      "status": "active",
+      "mfa": true
+    },
+    {
+      "id": "devon",
+      "role": "finance_manager",
+      "status": "active",
+      "mfa": true
+    }
+  ],
+  "assignments": [
+    {
+      "identity": "jordan",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "jordan",
+      "permission": "repo.write"
+    },
+    {
+      "identity": "jordan",
+      "permission": "repo.admin"
+    },
+    {
+      "identity": "taylor",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "taylor",
+      "permission": "repo.write"
+    },
+    {
+      "identity": "riley",
+      "permission": "billing.request"
+    },
+    {
+      "identity": "riley",
+      "permission": "billing.approve"
+    },
+    {
+      "identity": "casey",
+      "permission": "repo.write"
+    },
+    {
+      "identity": "morgan",
+      "permission": "tickets.read"
+    },
+    {
+      "identity": "avery",
+      "permission": "identity.review"
+    },
+    {
+      "identity": "sam",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "sam",
+      "permission": "repo.write"
+    },
+    {
+      "identity": "sam",
+      "permission": "repo.admin"
+    },
+    {
+      "identity": "devon",
+      "permission": "repo.read"
+    },
+    {
+      "identity": "unknown-user",
+      "permission": "repo.admin"
+    }
+  ],
+  "approvals": [
+    {
+      "ticket": "LAB-101",
+      "identity": "jordan",
+      "permission": "repo.admin",
+      "approved_by": "avery",
+      "approved_on": "2026-12-01",
+      "expires_on": "2026-12-30"
+    },
+    {
+      "ticket": "LAB-102",
+      "identity": "sam",
+      "permission": "repo.admin",
+      "approved_by": "sam",
+      "approved_on": "2026-12-01",
+      "expires_on": "2026-12-30"
+    },
+    {
+      "ticket": "LAB-103",
+      "identity": "riley",
+      "permission": "billing.approve",
+      "approved_by": "avery",
+      "approved_on": "2026-12-01",
+      "expires_on": "2026-12-30"
+    },
+    {
+      "ticket": "LAB-104",
+      "identity": "devon",
+      "permission": "billing.approve",
+      "approved_by": "avery",
+      "approved_on": "2026-11-01",
+      "expires_on": "2026-11-30"
+    }
+  ]
+}

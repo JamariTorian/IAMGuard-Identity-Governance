@@ -1,0 +1,6 @@
+{
+  "lab-admin":"admin",
+  "lab-developer":"write",
+  "lab-auditor":"read",
+  "lab-new-joiner":"read"
+}
